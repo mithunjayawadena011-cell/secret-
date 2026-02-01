@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sachini ❤️</title>
+    <style>
+        :root {
+            --rose: #ff4d6d;
+            --cream: #fff5f5;
+        }
+
+        body {
+            background-color: var(--cream);
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Heart Balloons */
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.6);
+            font-size: 25px;
+            bottom: -50px;
+            animation: float Up 7s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.15);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            width: 85%;
+            border: 1px solid #ffccd5;
+        }
+
+        h1 { color: #c9184a; line-height: 1.4; }
+        p { color: #590d22; font-size: 1.1rem; line-height: 1.6; }
+
+        .btn-box {
+            margin-top: 30px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn { background-color: var(--rose); color: white; }
+        #noBtn { 
+            background-color: #bdc3c7; 
+            color: white; 
+            position: absolute; 
+            transition: all 0.2s ease;
+        }
+
+        .hidden { display: none; }
+        .butterfly { position: absolute; font-size: 20px; animation: fly 4s linear infinite; z-index: 5; }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(100px, -50px) rotate(20deg); }
+            100% { transform: translate(200px, -100px) rotate(-20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="ask">
+            <h1>Will you be my Valentine, <br>Sachini Upeksha Jayawardena? 💖</h1>
+            <div class="btn-box">
+                <button id="yesBtn" onclick="celebrate()">Yes</button>
+                <button id="noBtn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="success" class="hidden">
+            <h1>I knew you'd say yes! 🥰</h1>
+            <p>Our date is locked in!</p>
+            <p><strong>💻 Google Meet Movie Date</strong><br>
+               <strong>📅 14th February</strong><br>
+               <strong>⏰ 8:00 PM</strong></p>
+            <div style="font-size: 40px;">❤️🦋❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // Floating Hearts Background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 600);
+
+        // Runaway "No" Button
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.position = 'fixed';
+        }
+
+        // Success Action
+        function celebrate() {
+            document.getElementById('ask').classList.add('hidden');
+            document.getElementById('success').classList.remove('hidden');
+            document.body.style.backgroundColor = "#ffccd5";
+            
+            // Trigger Butterflies
+            for(let i=0; i<15; i++) {
+                setTimeout(createButterfly, i * 200);
+            }
+        }
+
+        function createButterfly() {
+            const b = document.createElement('div');
+            b.classList.add('butterfly');
+            b.innerHTML = '🦋';
+            b.style.left = Math.random() * 100 + "vw";
+            b.style.top = Math.random() * 100 + "vh";
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
